@@ -1,0 +1,25 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '--- 自动检查 ---' && cd backend && mvn compile -q 2>&1 | tail -5 && cd ../frontend && pnpm typecheck 2>&1 | tail -5"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash(git push *)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude/scripts/pre-push.sh"
+          }
+        ]
+      }
+    ]
+  }
+}
